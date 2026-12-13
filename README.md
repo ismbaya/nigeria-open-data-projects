@@ -15,3 +15,5 @@ Seven end-to-end projects, each in its own repository with code, outputs and a s
 | 7 | [Cleaning a KoboToolbox survey, with an audit trail](https://github.com/ismbaya/kobo-survey-cleaning) | Python, pandas, data quality, FCS/rCSI | Synthetic (simulated Kobo export) |
 
 Projects 6 and 7 use synthetic data because real programme and respondent data is confidential. Everything else uses public, aggregated open data.
+
+Code in all repositories is MIT-licensed. Data stays under its source's terms (OCHA, IOM, DHS Program, WFP, ACLED via HDX).
