@@ -1,0 +1,32 @@
+// Measures for the "Where the aid goes" Power BI report.
+// Relationships: fact_need[lga_pcode] -> dim_lga[lga_pcode]
+//                fact_need[cluster_code] -> dim_cluster[cluster_code]
+//                fact_cluster_funding[cluster_code] -> dim_cluster[cluster_code]
+
+People in Need =
+    CALCULATE ( SUM ( fact_need[people_in_need] ), dim_cluster[cluster_code] = "ALL" )
+
+People Targeted =
+    CALCULATE ( SUM ( fact_need[people_targeted] ), dim_cluster[cluster_code] = "ALL" )
+
+Sector People in Need =
+    CALCULATE ( SUM ( fact_need[people_in_need] ), dim_cluster[cluster_code] <> "ALL" )
+
+% of Need Targeted = DIVIDE ( [People Targeted], [People in Need] )
+
+Required (US$) = SUM ( fact_cluster_funding[requirements] )
+Funded (US$)   = SUM ( fact_cluster_funding[funding] )
+Funding Gap (US$) = [Required (US$)] - [Funded (US$)]
+% Funded = DIVIDE ( [Funded (US$)], [Required (US$)] )
+
+US$ per Person in Need = DIVIDE ( [Funded (US$)], [Sector People in Need] )
+
+Plan % Funded =
+    DIVIDE ( SUM ( fact_plan[funding] ), SUM ( fact_plan[requirements] ) )
+
+Top Donor Share =
+    VAR total = SUM ( fact_flows_2026[amount_usd] )
+    VAR top =
+        MAXX ( VALUES ( fact_flows_2026[donor] ),
+               CALCULATE ( SUM ( fact_flows_2026[amount_usd] ) ) )
+    RETURN DIVIDE ( top, total )

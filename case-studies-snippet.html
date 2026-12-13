@@ -1,0 +1,66 @@
+<!-- Open-data portfolio projects: three article.case blocks in the site's existing case-study format.
+     Paste inside the Projects page (#work) list, after the GISCOR/WINN cases, under a sub-heading.
+     Repo links assume a public GitHub repo at github.com/ismbaya/nigeria-open-data-projects. -->
+<h3 class="subhead">Open-data projects: public data, full code</h3>
+
+<article class="case">
+  <div>
+    <div class="org"><b>Open data project</b><span>OCHA FTS + Humanitarian Needs Overview</span><span>Borno, Adamawa, Yobe</span></div>
+    <h3>Where the aid goes: humanitarian need vs funding in North-East Nigeria</h3>
+    <dl>
+      <div><dt>Question</dt><dd>Nigeria's response plan asked for US$910 million in 2025. Which sectors and which LGAs were left furthest behind when the money did not come?</dd></div>
+      <div><dt>What I did</dt><dd>Loaded OCHA's people-in-need figures for all 65 LGAs and FTS funding data into SQLite, mapped needs sectors to funding clusters, and wrote SQL with CTEs, joins and window functions to rank sectors by dollars received per person in need, find LGA hotspots and measure donor concentration. Exported a star schema with DAX measures for a Power BI dashboard.</dd></div>
+      <div><dt>Findings</dt><dd>2025 was the worst-funded year in a decade: 32% funded, a US$623 million gap. Camp management received US$0.14 per person in need against US$17 for nutrition. Maiduguri and Jere alone hold 23% of Borno's need, and one donor provided 64% of 2026 funding, a concentration risk.</dd></div>
+    </dl>
+    <div class="tags"><span>SQL</span><span>SQLite</span><span>Window functions</span><span>Power BI</span><span>DAX</span><span>Python</span></div>
+    <p class="caselink"><a href="https://github.com/ismbaya/nigeria-open-data-projects/tree/main/01-aid-funding" target="_blank" rel="noopener">Code, SQL and data on GitHub</a></p>
+  </div>
+  <div class="side">
+    <div class="fig"><h4>Share of the plan funded</h4>
+      <div class="bar"><span>2021</span><i><s style="width:71%"></s></i><b>71%</b></div>
+      <div class="bar"><span>2023</span><i><s style="width:44%"></s></i><b>44%</b></div>
+      <div class="bar hi"><span>2025</span><i><s style="width:32%"></s></i><b>32%</b></div>
+      <p class="note">Funding received against requirements, Nigeria humanitarian plan (OCHA FTS)</p></div>
+  </div>
+</article>
+
+<article class="case">
+  <div>
+    <div class="org"><b>Open data project</b><span>IOM Displacement Tracking Matrix</span><span>Nigeria, 2014 to 2026</span></div>
+    <h3>A decade of displacement: is the crisis moving out of the North-East?</h3>
+    <dl>
+      <div><dt>Question</dt><dd>How has internal displacement changed since 2014, and is it still a North-East story?</dd></div>
+      <div><dt>What I did</dt><dd>Cleaned 20,000 rows of IOM DTM data in Python (pandas): merged two assessment methods into one consistent series per region, fixed rounds that recorded missing sex data as zero, summed displacement causes per round, and set a common 2019 baseline so growth is not overstated. Then ranked states and LGAs and measured concentration.</dd></div>
+      <div><dt>Findings</dt><dd>3.68 million people were displaced in early 2026. The North-East grew 17% since 2019, but the North-Central and North-West grew 323% (25% a year) and now hold over a third of all IDPs. Among states with over 100,000 IDPs, Sokoto (+169%), Bauchi (+111%) and Zamfara (+68%) grew fastest since 2022. Half of all IDPs live in just 16 of 303 LGAs.</dd></div>
+    </dl>
+    <div class="tags"><span>Python</span><span>pandas</span><span>Data cleaning</span><span>Time series</span><span>matplotlib</span></div>
+    <p class="caselink"><a href="https://github.com/ismbaya/nigeria-open-data-projects/tree/main/02-displacement" target="_blank" rel="noopener">Notebook and code on GitHub</a></p>
+  </div>
+  <div class="side">
+    <div class="fig"><h4>IDPs outside the North-East</h4>
+      <div class="bar"><span>2019</span><i><s style="width:21%"></s></i><b>21%</b></div>
+      <div class="bar hi"><span>2025</span><i><s style="width:37%"></s></i><b>37%</b></div>
+      <p class="note">North-Central and North-West share of all IDPs in Nigeria (IOM DTM)</p></div>
+  </div>
+</article>
+
+<article class="case">
+  <div>
+    <div class="org"><b>Open data project</b><span>Nigeria Demographic and Health Surveys</span><span>36 states + FCT, 2013 to 2024</span></div>
+    <h3>Nigeria's child health gaps by state</h3>
+    <dl>
+      <div><dt>Question</dt><dd>Which states are furthest behind on child survival, and what goes with being behind?</dd></div>
+      <div><dt>What I did</dt><dd>Built a SQLite database from three DHS surveys (2013, 2018, 2024), wrote SQL to rank states, track vaccination change and measure the North-South gap, then in Python built a child-health gap index (z-scores for under-5 deaths, stunting, vaccination and facility births) and tested correlations. Kept the confidence intervals, because small state samples are noisy.</dd></div>
+      <div><dt>Findings</dt><dd>Under-5 deaths range from 161 per 1,000 in Jigawa to 14 in Kwara. Kebbi, Zamfara and Sokoto top the gap index, with under 10% of children fully vaccinated. Jigawa raised full vaccination from 4% to 57%. Women's secondary education tracks the gap index closely (r = -0.92); for under-5 deaths alone, each extra 10 points goes with about 12 fewer deaths per 1,000. That is a correlation, not proof of cause.</dd></div>
+    </dl>
+    <div class="tags"><span>SQL</span><span>Python</span><span>Statistics</span><span>Composite index</span><span>DHS</span></div>
+    <p class="caselink"><a href="https://github.com/ismbaya/nigeria-open-data-projects/tree/main/03-child-health" target="_blank" rel="noopener">SQL, code and charts on GitHub</a></p>
+  </div>
+  <div class="side">
+    <div class="fig"><h4>Children fully vaccinated, Jigawa</h4>
+      <div class="bar"><span>2013</span><i><s style="width:4%"></s></i><b>4%</b></div>
+      <div class="bar"><span>2018</span><i><s style="width:24%"></s></i><b>24%</b></div>
+      <div class="bar hi"><span>2024</span><i><s style="width:57%"></s></i><b>57%</b></div>
+      <p class="note">Share of children 12 to 23 months with all 8 basic vaccines (DHS)</p></div>
+  </div>
+</article>
